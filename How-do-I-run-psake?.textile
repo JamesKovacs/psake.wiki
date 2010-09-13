@@ -14,6 +14,7 @@ Invoke-psake .\default.ps1
 </pre>
 <p>
 Second option:
+</p>
 <pre>
 .\psake.ps1 .\default.ps1
 </pre>
