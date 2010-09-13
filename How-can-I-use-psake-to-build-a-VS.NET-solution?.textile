@@ -22,7 +22,7 @@ Here's a script that uses properties:
 #  \Code           - This folder contains the source code or solutions you want to build
 #
 Properties {
-	$build_dir = $PSScriptRoot	
+	$build_dir = Split-Path $psake.build_script_file	
 	$build_artifacts_dir = "$build_dir\..\BuildArtifacts\"
 	$code_dir = "$build_dir\..\Code"
 }
