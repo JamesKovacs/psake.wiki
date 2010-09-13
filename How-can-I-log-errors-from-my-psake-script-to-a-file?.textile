@@ -41,7 +41,7 @@ Console Output:
 <pre>
 PS > helloworld\Build> Invoke-psake .\LogError.ps1
 Executing task: ShouldThrowError
-LogError.ps1:This is a test
+LogError.ps1: This is a test
 </pre>
 <p>
 The file will be named with the following pattern:  psake-error-log-YYYYMMDD.log<br>
