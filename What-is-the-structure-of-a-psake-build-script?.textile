@@ -14,16 +14,16 @@ The functions are the following:
 
 An example psake script:
 <hr/>
-Task default -Depends Test 
+Task default -Depends Test
 
 Task Test -Depends Compile, Clean {
-  "This is a test"
+   "This is a test"
  }
 
 Task Compile -Depends Clean {
-  "Compile"
+   "Compile"
  }
 
 Task Clean {
-  "Clean"
-} 
+   "Clean"
+ }
