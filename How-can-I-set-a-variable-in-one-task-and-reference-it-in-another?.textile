@@ -81,3 +81,38 @@ TaskA  00:00:00.0057736
 TaskB  00:00:00.0054096
 Total: 00:00:00.0820067
 </pre>
+<p>
+The following example does not update a property, it sets a "script" level variable within one task and references it in another task.
+</p>
+<pre>
+task default -depends TaskA, TaskB
+
+task TaskA {
+  $script:y = 100
+  '$y = ' + $script:y
+}
+
+task TaskB {
+ '$y = ' + $script:y
+}
+</pre>
+<p>
+The output from the above build script:
+</p>
+<pre>
+Executing task: TaskA
+$y = 100
+Executing task: TaskB
+$y = 100
+
+Build Succeeded!
+
+----------------------------------------------------------------------
+Build Time Report
+----------------------------------------------------------------------
+Name   Duration
+----   --------
+TaskA  00:00:00.0047757
+TaskB  00:00:00.0048073
+Total: 00:00:00.1244049
+</pre>
