@@ -2,7 +2,7 @@
 Use the psake *FormatTaskName* function. This function takes either a string which represents a format string (formats using the -f format operator see "help about_operators") or it can accept a script block that has a single parameter that is the name of the task that will be executed.
 
 Here is an example using the format string parameter of the *FormatTaskName* parameter:
-<p>
+</p>
 <pre>
 Task default -depends TaskA, TaskB, TaskC
 
