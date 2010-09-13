@@ -1,10 +1,10 @@
 <p>
-*psake* is a PowerShell script and is contained in a file named psake.psl.
+*psake* is a PowerShell module and is contained in a file named psake.psm1.
 
 There are 2 ways to run psake:
 
 1) Import the psake.psm1 module and call the Invoke-psake function
-2) Call the psake.ps1 script 
+2) Call the psake.ps1 script directly 
 
 Following is the first option:
 </p>
@@ -44,7 +44,7 @@ The following is an example helper script that configures psake to log errors to
 </p>
 <pre>
 $scriptPath = Split-Path $MyInvocation.InvocationName
-Import-Module (join-path $scriptPath psake.ps1)
+Import-Module (join-path $scriptPath psake.psm1)
 $psake.log_error = $true
 Invoke-psake -framework '4.0'
 </pre>
