@@ -17,7 +17,7 @@ framework_version
 default_build_file_name        default.ps1
 </pre>
 <p>
-Here is a helper script that will take care of setting the log_error variable for you
+Here is a helper script that will take care of setting the _log_error_ variable for you
 </p>
 <pre>
 try
