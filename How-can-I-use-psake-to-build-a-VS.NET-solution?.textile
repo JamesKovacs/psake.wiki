@@ -55,17 +55,10 @@ Task Clean {
 Here's a helper script "run-build.ps1" that I use to load the psake module and execute the build:
 </p>
 <pre>
-try
-{
-	$scriptPath = Split-Path $MyInvocation.InvocationName;
-	Import-Module (Join-Path $scriptPath psake.psm1)
-	$psake.log_error = $true
-	Invoke-psake (Join-Path $scriptPath "default.ps1") -framework '4.0'
-}
-finally
-{
-	Remove-Module psake -ea SilentlyContinue
-}
+$scriptPath = Split-Path $MyInvocation.InvocationName
+. (join-path $scriptPath psake.ps1)
+$psake.log_error = $true
+invoke-psake -framework '4.0'
 </pre>
 <p>I run the build in powershell by just running the script:</p>
 <pre>
