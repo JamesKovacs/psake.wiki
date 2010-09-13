@@ -32,7 +32,7 @@ Get-Help Invoke-psake -full
 You can also access the $psake variable if you use option 1, this is useful if you want to log errors to a file or direct psake to return a non-zero exit code when a build fails (by using the exit() function).
 </p>
 <pre>
-. .\psake.psml
+Import-Module .\psake.psml
 $psake.log_error = $true
 $psake.use_exit_on_error = $true
 Invoke-psake .\default.ps1
