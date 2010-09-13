@@ -2,7 +2,7 @@
 
 You create a build script using PowerShell that consists of _Tasks_ which are simply function calls.  Each _Task_ function can define dependencies on other _Task_ functions.
 
-In the example script below, Task Compile depends on Task Clean, which means that before Task Compile can execute, Task Clean has to execute.  psake makes sure that this is done.
+In the example script below, Task _Compile_ depends on Tasks _Clean_ and _Init_, which means that before Task _Compile_ can execute, both tasks _Clean_ and _Init_ have to execute.  psake ensures that this is done.
 </p>
 <pre>
 Task Compile -Depends Init,Clean {
