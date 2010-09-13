@@ -111,7 +111,6 @@ MaximumVariableCount           4096
 MyInvocation                   System.Management.Automation.InvocationInfo                                                                   
 null                                                                                                                                         
 psake                          {build_script_file, version, default_build_file_name, use_exit_on_error...}                                   
-PSScriptRoot                   C:\Users\Daddy\Documents\Projects\helloworld\Build                                                            
 this                                                                                                                                         
 true                           True                                                                                                          
 </pre>
