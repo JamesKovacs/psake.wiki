@@ -27,3 +27,30 @@ Task Compile -Depends Clean {
 Task Clean {
    "Clean"
  }
+<hr/>
+<p>The following is a BNF for a psake build script:</p>
+
+pre. <BuildScript> ::= <Includes> 
+                | <Properties>
+                | <FormatTaskName> 
+                | <TaskSetup> 
+                | <TaskTearDown> 
+                | <Tasks> 
+<Includes> ::= Include <StringLiteral> | <Includes>
+<Properties> ::= Properties <ScriptBlock> | <Properties>
+<FormatTaskName> ::= FormatTaskName <Stringliteral>
+<TaskSetup> ::= TaskSetup <ScriptBlock>
+<TaskTearDown> ::= TaskTearDown <ScriptBlock>
+<Tasks> ::= Task <TaskParameters> | <Tasks>
+<TaskParameters> ::= -Name <StringLiteral> 
+			| -Action <ScriptBlock> 
+			| -PreAction <ScriptBlock> 
+			| -PostAction <ScriptBlock> 
+			| -PreCondition <ScriptBlock>
+			| -PostCondition <ScriptBlock>
+			| -ContinueOnError <Boolean>
+			| -Depends <TaskNames>
+			| -Description <StringLiteral>
+<TaskNames> ::= <StringLiteral>, | <TaskNames>				
+<ScriptBlock> ::= { <PowerShellStatements> }
+<Boolean> ::= $true | $false
