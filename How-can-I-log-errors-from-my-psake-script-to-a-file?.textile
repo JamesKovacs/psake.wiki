@@ -3,8 +3,8 @@
 You do this right after you import the psake.psm1 module and before you run your build script.
 </p>
 <pre>
-PS projects:\helloworld\Build> Import-Module .\psake.psm1
-PS projects:\helloworld\Build> $psake
+PS > helloworld\Build> Import-Module .\psake.psm1
+PS > helloworld\Build> $psake
 
 Name                           Value
 ----                           -----
@@ -39,7 +39,7 @@ Task ShouldThrowError {
 Console Output:
 </p>
 <pre>
-PS projects:\helloworld\Build> Invoke-psake .\LogError.ps1
+PS > helloworld\Build> Invoke-psake .\LogError.ps1
 Executing task: ShouldThrowError
 LogError.ps1:This is a test
 </pre>
