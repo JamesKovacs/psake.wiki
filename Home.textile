@@ -13,6 +13,7 @@ h1. Welcome to the psake FAQ
 # [[How can I over-ride a property defined in my psake script?]]
 # [[How can I conditionaly run a task?]]
 # [[How can I set a variable in one task and reference it in another?]]
+# [[How can I access functions that are in other script files from within psake?]]
 # [[How can I force the build to fail if a command-line program I run from a task fails?]]
 # [[Can I run a nested build?]]
 # [[How can I integrate psake with Team City?]]
