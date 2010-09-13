@@ -1,14 +1,40 @@
-*psake* is a PowerShell module.  Modules in PowerShell are a mechanism to share and deploy PowerShell commands and data. 
+<p>
+*psake* is a PowerShell script and is contained in a file named psake.psl.
 
-You can load a module using the Import-Module command.
+There are 2 ways to run psake:
 
-psake is contained in a module named psake.psml.
+1) "Dot-Source" the psake.ps1 file and call the Invoke-psake function
+2) Call the psake.ps1 script 
 
-Following is the command to load psake and run psake on a build script named default.ps1:
-
+Following is the first option:
+</p>
 <pre>
-Import-Module .\psake.psml
-Invoke-Psake default.ps1
+. .\psake.psml
+Invoke-psake .\default.ps1
 </pre>
+<p>
+Second option:
+<pre>
+.\psake.ps1 .\default.ps1
+</pre>
+<p>
+When you call the psake.ps1 script, it forwards the parameters on to the Invoke-psake function.
 
-There is also a helpful psake script called *psake.ps1* that will import the module for you.  You can read about it "here":http://jameskovacs.com/2010/04/12/psake-v4-00/  on James Kovacs' blog.
+The benefit of option 1 is that you can get detailed help on the Invoke-psake:
+</p>
+<pre>
+. .\psake.psml
+Get-Help Invoke-psake -full
+</pre>
+<p>
+You can also access the $psake variable if you use option 1, this is useful if you want to log errors to a file or direct psake to return a non-zero exit code when a build fails (by using the exit() function).
+</p>
+<pre>
+. .\psake.psml
+$psake.log_error = $true
+$psake.use_exit_on_error = $true
+Invoke-psake .\default.ps1
+</pre>
+<p>
+Which option you pick is up to you.
+</p>
