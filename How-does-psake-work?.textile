@@ -1,0 +1,39 @@
+<p>*psake* is a domain specific language to create builds using a dependency pattern just like Ant, NAnt, Rake or MSBuild.
+
+You create a build script using PowerShell that consists of _Tasks_ which are simply function calls.  Each _Task_ function can define dependencies on other _Task_ functions.
+
+In the example script below, Task Compile depends on Task Clean, which means that before Task Compile can execute, Task Clean has to execute.  psake makes sure that this is done.
+</p>
+<pre>
+Task Compile -Depends Clean {
+   "compile"
+}
+
+Task Clean {
+   "clean"
+}
+</pre>
+
+psake reads in your build script and executes the _Task_ functions that are defined within it.
+
+psake is implemented as a PowerShell module which means it needs to be imported with the _Import-Module_ function.
+</p>
+<pre>
+Import-Module .\psake.psm1
+</pre>
+<p>
+Once the psake module is imported into PowerShell, you can call the _Invoke-psake_ function that loads and runs your build script.
+</p>
+<pre>
+Invoke-psake .\my_build_script.ps1
+</pre>
+<p>
+_Remember_, you need to use the _Invoke-psake_ function to run your build script, you can't run the build script directly, if you do you will get a bunch of null-value errors.
+</p>
+<pre>
+You cannot call a method on a null-valued expression.
+At C:\Projects\helloworld\Build\psake.psm1:601 char:23
++   $script:context.Peek <<<< ().properties += $properties
+    + CategoryInfo          : InvalidOperation: (Peek:String) [], RuntimeException
+    + FullyQualifiedErrorId : InvokeMethodOnNull
+</pre>
