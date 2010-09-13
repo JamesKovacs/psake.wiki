@@ -1,0 +1,12 @@
+*psake* is a PowerShell module.  Modules in PowerShell are a mechanism to share and deploy PowerShell commands and data. 
+
+You can load a module using the Import-Module command.
+
+psake is contained in a module named psake.psml.
+
+Following is the command to load psake and run psake on a build script named default.ps1:
+
+<pre>
+Import-Module .\psake.psml
+Invoke-Psake default.ps1
+</pre>
