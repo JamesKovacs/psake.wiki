@@ -15,20 +15,22 @@ build_success                  False
 log_error                      False
 framework_version
 default_build_file_name        default.ps1
-
-
-PS projects:\helloworld\Build> $psake.log_error = $true
-PS projects:\helloworld\Build> $psake
-
-Name                           Value
-----                           -----
-build_script_file
-version                        4.00
-default_build_file_name        default.ps1
-use_exit_on_error              False
-framework_version
-build_success                  False
-log_error                      True
+</pre>
+<p>
+Here is a helper script that will take care of setting the log_error variable for you
+</p>
+<pre>
+try
+{
+	$scriptPath = Split-Path $MyInvocation.InvocationName;
+	import-module (join-path $scriptPath psake.psm1)
+	$psake.log_error = $true
+	invoke-psake (join-path $scriptPath "default.ps1") -framework '4.0'
+}
+finally
+{
+	Remove-Module psake -ea SilentlyContinue
+}
 </pre>
 <p>
 If you run the following script you should get an error message to the console and an error file is created in the directory where you ran your script.
