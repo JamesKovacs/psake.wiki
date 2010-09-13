@@ -44,7 +44,7 @@ The following is an example helper script that configures psake to log errors to
 </p>
 <pre>
 $scriptPath = Split-Path $MyInvocation.InvocationName
-. (join-path $scriptPath psake.ps1)
+Import-Module (join-path $scriptPath psake.ps1)
 $psake.log_error = $true
 invoke-psake -framework '4.0'
 </pre>
