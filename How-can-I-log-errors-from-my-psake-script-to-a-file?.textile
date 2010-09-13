@@ -1,9 +1,9 @@
 <p>
 *psake* exports a hashtable variable named _$psake_ to the global namespace or scope.  Within the _$psake_ hashtable is a key named _log_error_ which is defaulted to $false. You can log any errors from your build to a file by setting _log_error_ to a value of $true.
-You do this right after you import the psake module and before you run your build script.
+You do this right after you "dot-source" the psake.ps1 script and before you run your build script.
 </p>
 <pre>
-PS projects:\helloworld\Build> Import-Module .\psake.psm1
+PS projects:\helloworld\Build> . .\psake.psm1
 PS projects:\helloworld\Build> $psake
 
 Name                           Value
@@ -20,17 +20,10 @@ default_build_file_name        default.ps1
 Here is a helper script that will take care of setting the _log_error_ variable for you
 </p>
 <pre>
-try
-{
-	$scriptPath = Split-Path $MyInvocation.InvocationName;
-	import-module (join-path $scriptPath psake.psm1)
-	$psake.log_error = $true
-	invoke-psake (join-path $scriptPath "default.ps1") -framework '4.0'
-}
-finally
-{
-	Remove-Module psake -ea SilentlyContinue
-}
+$scriptPath = Split-Path $MyInvocation.InvocationName
+. (join-path $scriptPath psake.ps1)
+$psake.log_error = $true
+invoke-psake -framework '4.0'
 </pre>
 <p>
 If you run the following script you should get an error message to the console and an error file is created in the directory where you ran your script.
