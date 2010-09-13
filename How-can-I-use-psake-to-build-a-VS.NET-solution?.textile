@@ -76,14 +76,14 @@ The output from running the above build:
 </p>
 <pre>
 -------------------------[Clean]-------------------------
-Creating BuildArtifacts directory
-Cleaning helloworld.sln
+<span style="color:green">Creating BuildArtifacts directory</span>
+<span style="color:green">Cleaning helloworld.sln</span>
 Microsoft (R) Build Engine Version 4.0.30319.1
 [Microsoft .NET Framework, Version 4.0.30319.1]
 Copyright (C) Microsoft Corporation 2007. All rights reserved.
 
 -------------------------[Build]-------------------------
-Building helloworld.sln
+<span style="color:green">Building helloworld.sln</span>
 Microsoft (R) Build Engine Version 4.0.30319.1
 [Microsoft .NET Framework, Version 4.0.30319.1]
 Copyright (C) Microsoft Corporation 2007. All rights reserved.
