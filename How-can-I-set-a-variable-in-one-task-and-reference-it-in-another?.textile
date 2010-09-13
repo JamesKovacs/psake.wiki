@@ -1,5 +1,7 @@
 <p>
-Since *psake* is written in PowerShell, all variables follow the PowerShell scoping rules (PS> help about_scope).  All the variables declared in the "properties" function have the "script" level scope and any variables used within a "task" function are local variables.  This means you can reference the "properties" variables from any "task" function but all variables declared within "task" function are not accessible from other "task" functions in the build script. 
+Since *psake* is written in PowerShell, all variables follow the PowerShell scoping rules (PS> help about_scope).  All the variables declared in the "properties" function have the "script" level scope and any variables declared within a "task" function are local variables.  
+
+This means you can reference the "properties" variables from any "task" function but all variables declared within "task" function are not accessible from other "task" functions in the build script. 
 
 The following is an example build script that uses a property variable from 2 different task functions:
  </p>
@@ -39,7 +41,7 @@ TaskB  00:00:00.0056644
 Total: 00:00:00.0801045
 </pre>
 <p>
-Sometimes you want/need to set a variable or update a property within a task and then refer to that variable/property from another task.
+Sometimes you may want/need to set a variable or update a property within a task and then refer to that variable/property from another task.
 
 The following example build script shows how to do that using the "script" scope modifier
 </p>
@@ -58,4 +60,24 @@ task TaskA {
 task TaskB {
  '$x = ' + $script:x
 }
+</pre>
+<p>
+The output from the above script:
+</p>
+<pre>
+Executing task: TaskA
+$x = 100
+Executing task: TaskB
+$x = 100
+
+Build Succeeded!
+
+----------------------------------------------------------------------
+Build Time Report
+----------------------------------------------------------------------
+Name   Duration
+----   --------
+TaskA  00:00:00.0057736
+TaskB  00:00:00.0054096
+Total: 00:00:00.0820067
 </pre>
