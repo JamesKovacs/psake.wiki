@@ -57,7 +57,6 @@ Here's a helper script "run-build.ps1" that I use to load the psake module and e
 <pre>
 $scriptPath = Split-Path $MyInvocation.InvocationName
 Import-Module (join-path $scriptPath psake.psm1)
-$psake.log_error = $true
 invoke-psake -framework '4.0'
 </pre>
 <p>I run the build in powershell by just running the script:</p>
