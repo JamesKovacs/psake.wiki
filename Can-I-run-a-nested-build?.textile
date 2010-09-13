@@ -1,7 +1,7 @@
 <p>
 Yes, the Invoke-psake function can be called recursively from within a "task" function
 
-The following is an example:
+The following is an example build script that has tasks that call the invoke-psake function to run other build scripts.
 </p>
 <pre>
 Properties {
