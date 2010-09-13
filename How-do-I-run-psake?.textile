@@ -9,6 +9,7 @@ There are 2 ways to run psake:
 Following is the first option:
 </p>
 <pre>
+# dot source the psake.ps1 file
 . .\psake.psml
 Invoke-psake .\default.ps1
 </pre>
@@ -16,12 +17,13 @@ Invoke-psake .\default.ps1
 Second option:
 </p>
 <pre>
+# call the psake.ps1 file directly
 .\psake.ps1 .\default.ps1
 </pre>
 <p>
 When you call the psake.ps1 script, it forwards the parameters on to the Invoke-psake function.
 
-The benefit of option 1 is that you can get detailed help on the Invoke-psake:
+The benefit of option 1 is that you can get detailed help on the Invoke-psake function:
 </p>
 <pre>
 . .\psake.psml
