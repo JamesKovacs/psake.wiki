@@ -67,7 +67,7 @@ finally
 	Remove-Module psake
 }
 </pre>
-<p>I invoke the script in powershell by just running the script in Powershell</p>
+<p>I run the build in powershell by just running the script:</p>
 <pre>
 PS > .\run-build.ps1
 </pre>
