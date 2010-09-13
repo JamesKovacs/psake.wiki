@@ -7,7 +7,6 @@ Task Build {
    exec { msbuild "helloworld.sln" }
 }
 </pre>
-<hr/>
 
 Builds tend to be more complex than what's shown in the example above.  Most builds will need to know what the current directory is relative to where the build script was executed or where to look for code, where to deploy build artifacts or svn settings, etc...
 
@@ -15,5 +14,6 @@ If you haven't guessed already, I'm referring to build properties.
 
 Here's a script that uses properties:
 <pre>
-
+This is a test
+This is a test
 </pre>
