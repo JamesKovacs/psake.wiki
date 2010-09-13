@@ -17,9 +17,9 @@ Here's a script that uses properties:
 <pre>
 #This build assumes the following directory structure
 #
-#  \Build                     - This is where the project build code lives
-#  \BuildArtifacts        - This folder is created if it is missing and contains output of the build
-#  \Code                     - This folder contains the source code or solutions you want to build
+#  \Build             - This is where the project build code lives
+#  \BuildArtifacts    - This folder is created if it is missing and contains output of the build
+#  \Code              - This folder contains the source code or solutions you want to build
 #
 Properties {
 	$build_dir = (split-path $psake.build_script_file)	
