@@ -10,3 +10,5 @@ Following is the command to load psake and run psake on a build script named def
 Import-Module .\psake.psml
 Invoke-Psake default.ps1
 </pre>
+
+There is also a helpful psake script called *psake.ps1* that will import the module for you.  You can read about it "here":http://jameskovacs.com/2010/04/12/psake-v4-00/  on James Kovacs' blog.
