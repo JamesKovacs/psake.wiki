@@ -18,7 +18,7 @@ Task Init {
 }
 </pre>
 
-psake reads in your build script and executes the _Task_ functions that are defined within it.
+psake reads in your build script and executes the _Task_ functions that are defined within it and enforces the dependencies between tasks. The great thing about psake is that it is written in PowerShell and that means you have the power of .NET and all the features of PowerShell at your disposal within your build script.  Not to mention that you don't have to pay the <angle> bracket tax anymore.
 
 psake is implemented as a PowerShell module which means it needs to be imported with the _Import-Module_ function.
 </p>
