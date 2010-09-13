@@ -1,4 +1,4 @@
-The simplest psake script you can write to run a vs.net solution:
+Here's an example of a basic script you can write to build a vs.net solution:
 
 <pre>
 Task Default -depends Build
