@@ -3,14 +3,13 @@
 
 There are 2 ways to run psake:
 
-1) "Dot-Source" the psake.ps1 file and call the Invoke-psake function
+1) Import the psake.psm1 module and call the Invoke-psake function
 2) Call the psake.ps1 script 
 
 Following is the first option:
 </p>
 <pre>
-# dot source the psake.ps1 file
-. .\psake.psml
+Import-Module .\psake.psml
 Invoke-psake .\default.ps1
 </pre>
 <p>
