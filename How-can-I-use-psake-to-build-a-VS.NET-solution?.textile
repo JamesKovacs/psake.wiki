@@ -4,7 +4,7 @@ Here's an example of a basic script you can write to build a Visual Studio.Net s
 Task Default -depends Build
 
 Task Build {
-   exec { msbuild "helloworld.sln" }
+   Exec { msbuild "helloworld.sln" }
 }
 </pre>
 <p>
