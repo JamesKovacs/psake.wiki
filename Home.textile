@@ -8,7 +8,6 @@ h1. Welcome to the psake FAQ
 # [[How can I get help on how to use psake?]]
 # [[How do I run psake?]]
 # [[How can I use psake to build a VS.NET solution?]]
-# [[How can I log errors from my psake script to a file?]]
 # [[How can I pass parameters to my psake script?]]
 # [[How can I over-ride a property defined in my psake script?]]
 # [[How can I conditionaly run a task?]]
