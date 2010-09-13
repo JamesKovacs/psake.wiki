@@ -31,7 +31,7 @@ build_success                  False
 log_error                      True
 </pre>
 <p>
-If you run the following script you should get an error message to the console and a error file is created in the directory where you run your script.
+If you run the following script you should get an error message to the console and an error file is created in the directory where you ran your script.
 </p>
 <pre>
 Task default -Depends ShouldThrowError 
