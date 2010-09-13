@@ -5,12 +5,16 @@ You create a build script using PowerShell that consists of _Tasks_ which are si
 In the example script below, Task Compile depends on Task Clean, which means that before Task Compile can execute, Task Clean has to execute.  psake makes sure that this is done.
 </p>
 <pre>
-Task Compile -Depends Clean {
+Task Compile -Depends Init,Clean {
    "compile"
 }
 
-Task Clean {
+Task Clean -Depends Init {
    "clean"
+}
+
+Task Init {
+   "init"
 }
 </pre>
 
