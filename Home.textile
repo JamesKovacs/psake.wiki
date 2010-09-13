@@ -10,7 +10,7 @@ h1. Welcome to the psake FAQ
 # [[How can I use psake to build a VS.NET solution?]]
 # [[How can I pass parameters to my psake script?]]
 # [[How can I over-ride a property defined in my psake script?]]
-# [[How can I conditionaly run a task?]]
+# [[How can I conditionally run a task?]]
 # [[How can I set a variable in one task and reference it in another?]]
 # [[How can I access functions that are in other script files from within psake?]]
 # [[How can I force the build to fail if a command-line program I run from a task fails?]]
