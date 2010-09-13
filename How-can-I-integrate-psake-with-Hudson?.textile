@@ -38,7 +38,7 @@ try {
 Configure Hudson to call PowerShell passing in the helper script as a parameter:
 </p>
 <pre>
-powershell.exe "& 'psake.ps1 default.ps1' "
+powershell.exe "& 'psake.ps1 default.ps1'"
 </pre>
 <p>
 I've written a blog "post":http://matosjorge.spaces.live.com/blog/cns!2E0DA1D30B684DA8!710.entry that shows how to do this without using a helper script.  It uses a Hudson PowerShell plug-in that allows you to enter PowerShell commands directly into the Hudson job configuration.
