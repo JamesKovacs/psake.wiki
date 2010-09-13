@@ -1,0 +1,6 @@
+A psake build script contains calls to functions that the psake build engine will execute.
+
+The functions are the following:
+
+|Function|Description|Required|
+|Include()|Call this function to have psake include the functions of another file into your script|no|
