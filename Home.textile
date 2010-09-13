@@ -15,6 +15,7 @@ h1. Welcome to the psake FAQ
 # [[How can I access functions that are in other script files from within psake?]]
 # [[How can I force the build to fail if a command-line program I run from a task fails?]]
 # [[Can I run a nested build?]]
+# [[How can I log any errors from my build to a file?]]
 # [[How can I integrate psake with Team City?]]
 # [[How can I integrate psake with Cruise Control.NET?]]
 # [[How can I integrate psake with Hudson?]]
