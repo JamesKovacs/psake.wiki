@@ -58,13 +58,13 @@ Here's a helper script "run-build.ps1" that I use to load the psake module and e
 try
 {
 	$scriptPath = Split-Path $MyInvocation.InvocationName;
-	import-module (join-path $scriptPath psake.psm1)
+	Import-Module (Join-Path $scriptPath psake.psm1)
 	$psake.log_error = $true
-	invoke-psake (join-path $scriptPath "default.ps1") -framework '4.0'
+	Invoke-psake (Join-Path $scriptPath "default.ps1") -framework '4.0'
 }
 finally
 {
-	Remove-Module psake
+	Remove-Module psake -ea SilentlyContinue
 }
 </pre>
 <p>I run the build in powershell by just running the script:</p>
