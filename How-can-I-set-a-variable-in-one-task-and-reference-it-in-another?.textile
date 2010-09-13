@@ -82,7 +82,7 @@ TaskB  00:00:00.0054096
 Total: 00:00:00.0820067
 </pre>
 <p>
-The following example does not update a property, it sets a "script" level variable within one task and references it in another task.
+The following example does not update a property, it sets a "script" level variable ("y") within one task and references it in another task.
 </p>
 <pre>
 task default -depends TaskA, TaskB
