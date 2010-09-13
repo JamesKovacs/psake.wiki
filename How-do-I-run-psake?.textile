@@ -4,7 +4,7 @@
 There are 2 ways to run psake:
 
 1) Import the psake.psm1 module and call the Invoke-psake function
-2) Call the psake.ps1 script directly 
+2) Call the psake.ps1 helper script 
 
 Following is the first option:
 </p>
@@ -33,18 +33,16 @@ You can also access the $psake variable if you use option 1, this is useful if y
 </p>
 <pre>
 Import-Module .\psake.psml
-$psake.log_error = $true
 $psake.use_exit_on_error = $true
 Invoke-psake .\default.ps1
 </pre>
 <p>
-You may also consider making a helper script for your builds so that you can configure any psake options (log_error, use_exit_on_error)
+You may also consider making a helper script for your builds so that you can configure any psake options  (use_exit_on_error, etc)
 
-The following is an example helper script that configures psake to log errors to a file, use the default build script (default.ps1) and to use the .NET 4.0 framework.
+The following is an example helper script that configures psake to use the .NET 4.0 framework.
 </p>
 <pre>
 $scriptPath = Split-Path $MyInvocation.InvocationName
 Import-Module (join-path $scriptPath psake.psm1)
-$psake.log_error = $true
 Invoke-psake -framework '4.0'
 </pre>
