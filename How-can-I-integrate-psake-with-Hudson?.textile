@@ -1,0 +1,5 @@
+<p>
+"Hudson":http://hudson-ci.org/ is a popular continuous integration server.  If you want Hudson to run your build script you just need to create a Hudson job that will launch Powershell with a parameter that is a powershell script that will in turn load the psake.psm1 module and then call the Invoke-psake function.
+
+There's a blog post that goes into it in more detail "here":http://matosjorge.spaces.live.com/blog/cns!2E0DA1D30B684DA8!710.entry
+</p>
