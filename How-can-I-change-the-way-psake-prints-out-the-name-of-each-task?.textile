@@ -19,7 +19,7 @@ Task TaskB {
 Task TaskC {
   "TaskC is executing"  
 }
-</pre
+</pre>
 <p>
 The output looks like the following:
 </p>
