@@ -46,7 +46,7 @@ TaskA  00:00:00.0350228
 Total: 00:00:00.1032888
 </pre>
 <p>
-when psake processes a task that throws an exception and the "ContinueOnError" is set, then psake displays a message to the console indicating that the task had an error and continues processing the rest of the build script.
+when psake processes a task that throws an exception (TaskB in this example) and the "ContinueOnError" is set, then psake displays a message to the console indicating that the task had an error and continues processing the rest of the build script.
 
 Note: The dependent tasks of the task that threw the exception still execute
 </p>
