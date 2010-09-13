@@ -53,7 +53,7 @@ properties {
 task default -depends TaskA, TaskB
 
 task TaskA {
-   $script:x = 100
+  $script:x = 100
   '$x = ' + $script:x
 }
 
