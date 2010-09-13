@@ -20,7 +20,5 @@ h1. Welcome to the psake FAQ
 # [[How can I integrate psake with Cruise Control.NET?]]
 # [[How can I integrate psake with Hudson?]]
 # [[How can I change the way psake prints out the name of each task?]]
-# [[What psake variables are intrinsically available to my build script?]]
 # [[How can I debug my psake script?]]
 # [[How can I ensure my build script keeps running even if one of my tasks throws an exception?]]
-# [[How can I contribute to psake?]]
