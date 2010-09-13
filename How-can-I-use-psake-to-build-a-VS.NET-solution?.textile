@@ -1,0 +1,9 @@
+The simplest psake script you can write to run a vs.net solution:
+
+<pre>
+Task Default -depends Build
+
+Task Build {
+   exec { msbuild "helloworld.sln" }
+}
+</pre>
