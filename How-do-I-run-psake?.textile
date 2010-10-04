@@ -29,15 +29,7 @@ Import-psake .\psake.psml
 Get-Help Invoke-psake -full
 </pre>
 <p>
-You can also access the $psake variable if you use option 1, this is useful if you want to log errors to a file or direct psake to return a non-zero exit code when a build fails (by using the exit() function).
-</p>
-<pre>
-Import-Module .\psake.psml
-$psake.use_exit_on_error = $true
-Invoke-psake .\default.ps1
-</pre>
-<p>
-You may also consider making a helper script for your builds so that you can configure any psake options  (use_exit_on_error, etc)
+You may also consider making a helper script for your builds so that you can configure any psake options  (-framework,  etc)
 
 The following is an example helper script that configures psake to use the .NET 4.0 framework.
 </p>
