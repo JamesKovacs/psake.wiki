@@ -11,7 +11,7 @@ h1. Welcome to the psake FAQ
 # [[How can I use psake to build a VS.NET solution?]]
 # [[How can I change the way psake prints out the name of each task?]]
 # [[How can I pass parameters to my psake script?]]
-# [[How can I over-ride a property defined in my psake script?]]
+# [[How can I override a property defined in my psake script?]]
 # [[How can I conditionally run a task?]]
 # [[How can I set a variable in one task and reference it in another?]]
 # [[How can I access functions that are in other script files from within psake?]]
