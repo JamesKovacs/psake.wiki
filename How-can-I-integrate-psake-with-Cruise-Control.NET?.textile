@@ -1,0 +1,26 @@
+Below are some sample tasks that worked for me (fschwiet), though I'm new to using CI tools.  but I was able to run my powershell scripts with the below tasks.  Github formatting is messing up the "-properties" passed to psake.  The build args should just be .\default.ps1 CICommit -properties @{ buildDir = 'c:\build\NJasmine.msbuild\' }
+
+Note that using a single apostrophe in the properties was necessary, double quotes would not work.
+
+```html
+    <tasks>
+        <powershell>
+            <!-- http://ccnetlive.thoughtworks.com/ccnet/doc/CCNET/PowerShell%20Task.html -->
+            <script>psake.ps1</script>
+            <scriptsDirectory>c:\src\njasmine</scriptsDirectory>
+            <executable>powershell.exe</executable>
+            <buildArgs>.\default.ps1 CICommit -properties @{ buildDir = 'c:\build\NJasmine.msbuild\' }</buildArgs>
+            <successExitCodes>0</successExitCodes>  <!-- via powershell, $LastExitCode -->
+            <description>Build.</description>
+        </powershell>
+        <powershell>
+            <!-- http://ccnetlive.thoughtworks.com/ccnet/doc/CCNET/PowerShell%20Task.html -->
+            <script>psake.ps1</script>
+            <scriptsDirectory>c:\src\njasmine</scriptsDirectory>
+            <executable>powershell.exe</executable>
+            <buildArgs>.\default.ps1 AllTests -properties @{ buildDir = 'c:\build\NJasmine.msbuild\' }</buildArgs>
+            <successExitCodes>0</successExitCodes>  <!-- via powershell, $LastExitCode -->
+            <description>Build.</description>
+        </powershell>        
+    </tasks>
+```
