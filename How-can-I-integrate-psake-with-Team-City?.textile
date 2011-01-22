@@ -1,0 +1,20 @@
+h2. PowerShell runner
+
+TeamCity does not have bundled PowerShell runner, but you can grab plug-in: "PowerShell runner":http://confluence.jetbrains.net/display/TW/PowerShell (you can download binaries from "latest build artifacts":http://teamcity.jetbrains.net/repository/download/bt268/43873:id/teamcity-powershell.zip). For installation instructions read "how to instal plug-in":http://confluence.jetbrains.net/display/TCD6/Installing+Additional+Plugins.
+
+h2. Setup
+
+Add new build step and select PowerShell runner.
+
+# Set your run mode (x86 or x64)
+# Set your working directory (typically directory where are your build scripts)
+# Select *Source code* mode in Script input
+# Insert following code <code>& .\psake.ps1</code> to run default build
+# Set additional command line parameters <code>-NoProfile -ExecutionPolicy Unrestricted</code>
+
+Now you are ready.
+
+h3. Parameters
+
+If you need parametrize your build script you can. You can use predefined "TeamCity parameters and variables":http://confluence.jetbrains.net/display/TCD6/Defining+and+Using+Build+Parameters+in+Build+Configuration at all! Just extend your script:
+<pre><code>& .\psake.ps1 -parameters @{build_number=%build.number%}</code></pre>
