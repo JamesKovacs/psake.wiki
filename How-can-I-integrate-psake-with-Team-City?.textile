@@ -14,7 +14,18 @@ Add new build step and select PowerShell runner.
 
 Now you are ready.
 
-h3. Parameters
+h2. Parameters
 
 If you need parametrize your build script you can. You can use predefined "TeamCity parameters and variables":http://confluence.jetbrains.net/display/TCD6/Defining+and+Using+Build+Parameters+in+Build+Configuration at all! Just extend your script:
 <pre><code>& .\psake.ps1 -parameters @{build_number=%build.number%}</code></pre>
+
+h2. Messages
+
+There is a TeamCity module in "Psake Contrib project":https://github.com/JamesKovacs/psake-contrib/ that you can use for tighter integration with TeamCity.
+
+Eg. you can report actual running task to teamcity. Just insert following lines into your build script (after Properties section):
+<pre><code>Include .\teamcity.psm1
+
+TaskSetup {
+	TeamCity-ReportBuildProgress "Running task $($script:context.Peek().currentTaskName)"
+}</code></pre>
