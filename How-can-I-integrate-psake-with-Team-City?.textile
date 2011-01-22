@@ -4,7 +4,7 @@ TeamCity does not have bundled PowerShell runner, but you can grab plug-in: "Pow
 
 h2. Setup
 
-Add new build step and select PowerShell runner.
+Add new build step and select *PowerShell* runner.
 
 # Set your run mode (x86 or x64)
 # Set your working directory (typically directory where are your build scripts)
@@ -16,7 +16,7 @@ Now you are ready.
 
 h2. Parameters
 
-If you need parametrize your build script you can. You can use predefined "TeamCity parameters and variables":http://confluence.jetbrains.net/display/TCD6/Defining+and+Using+Build+Parameters+in+Build+Configuration at all! Just extend your script:
+If you need parametrize your build script, you can use predefined "TeamCity parameters and variables":http://confluence.jetbrains.net/display/TCD6/Defining+and+Using+Build+Parameters+in+Build+Configuration at all! Just extend your script:
 <pre><code>& .\psake.ps1 -parameters @{build_number=%build.number%}</code></pre>
 
 h2. Messages
