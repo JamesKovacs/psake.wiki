@@ -116,3 +116,5 @@ TaskA  00:00:00.0047757
 TaskB  00:00:00.0048073
 Total: 00:00:00.1244049
 </pre>
+
+<p>n case you create a variable with script scope, the variable is kept inside the psake module. This means, that if you run Invoke-psake again, the variable is available. That’s why variables with script scope should be used carefully.</p>
