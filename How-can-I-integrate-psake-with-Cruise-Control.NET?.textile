@@ -1,26 +1,23 @@
-Below are some sample tasks that worked for me (fschwiet), though I'm new to using CI tools.  but I was able to run my powershell scripts with the below tasks.  Github formatting is messing up the "-properties" passed to psake.  The build args should just be .\default.ps1 CICommit -properties @{ buildDir = 'c:\build\NJasmine.msbuild\' }
+Below are some sample tasks that worked for me (fschwiet), though I'm new to cruise control.  Note that using a single apostrophe in the properties was necessary, double quotes would not work.
 
-Note that using a single apostrophe in the properties was necessary, double quotes would not work.
+Note that to make this work in some cases, I needed to add a line to psake.ps1.  I just needed to add "exit $lasterrorcode" as the last line.
 
-```html
+For this example, the source control provider has been configured to put the code at c:\build\ProjectName.git.
+
+```xml
     <tasks>
         <powershell>
             <!-- http://ccnetlive.thoughtworks.com/ccnet/doc/CCNET/PowerShell%20Task.html -->
             <script>psake.ps1</script>
-            <scriptsDirectory>c:\src\njasmine</scriptsDirectory>
+            <scriptsDirectory>c:\build\ProjectName.git</scriptsDirectory>
             <executable>powershell.exe</executable>
-            <buildArgs>.\default.ps1 CICommit -properties @{ buildDir = 'c:\build\NJasmine.msbuild\' }</buildArgs>
+            <buildArgs>.\default.ps1 -properties @{ 
+                buildDirectory = 'c:\build\ProjectName.msbuild\';
+                tempPath = 'c:\build\ProjectName.TestDatabases';
+                sqlConnectionString = 'Database=''MyDB'';Data Source=.\;Integrated Security=True'
+            }</buildArgs>
             <successExitCodes>0</successExitCodes>  <!-- via powershell, $LastExitCode -->
-            <description>Build.</description>
+            <description>Run psake script</description>
         </powershell>
-        <powershell>
-            <!-- http://ccnetlive.thoughtworks.com/ccnet/doc/CCNET/PowerShell%20Task.html -->
-            <script>psake.ps1</script>
-            <scriptsDirectory>c:\src\njasmine</scriptsDirectory>
-            <executable>powershell.exe</executable>
-            <buildArgs>.\default.ps1 AllTests -properties @{ buildDir = 'c:\build\NJasmine.msbuild\' }</buildArgs>
-            <successExitCodes>0</successExitCodes>  <!-- via powershell, $LastExitCode -->
-            <description>Build.</description>
-        </powershell>        
     </tasks>
 ```
