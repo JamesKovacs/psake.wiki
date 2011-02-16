@@ -50,3 +50,5 @@ when psake processes a task that throws an exception (TaskB in this example) and
 
 Note: The dependent tasks of the task that threw the exception still execute
 </p>
+
+Next - [[Can I run a nested build?]]
