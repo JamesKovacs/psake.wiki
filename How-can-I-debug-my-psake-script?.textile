@@ -50,3 +50,5 @@ Once you are done debugging you can call *Remove-PSBreakpoint* to remove the bre
 
 With the *PowerShell Integrated Scripting Environment* all you need to do is to load your build script and click on the left margin to set a breakpoint, then run the invoke-psake function from the command window that is within the ISE (its in the bottom pane of the ISE).  Then you can use the functions keys to debug your build script (F10, F11, etc.. they are under the "Debug" menu).
 </p>
+
+Next - [[How can I use psake to build a VS.NET solution?]]
