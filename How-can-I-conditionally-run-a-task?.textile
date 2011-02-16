@@ -43,3 +43,5 @@ Total: 00:00:00.1405840
 <p>
 Notice how task "B" was not executed and its run-time duration was 0 secs.
 </p>
+
+Next - [[How can I set a variable in one task and reference it in another?]]
