@@ -38,3 +38,5 @@ $scriptPath = Split-Path $MyInvocation.InvocationName
 Import-Module (join-path $scriptPath psake.psm1) -force
 Invoke-psake -framework '4.0'
 </pre>
+
+Next - [[How can I debug my psake script?]]
