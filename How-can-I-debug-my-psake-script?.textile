@@ -5,26 +5,26 @@ You can debug your psake build script in a couple of ways:
 
 With *Set-PSBreakpoint* you need to know what line number you want to set a breakpoint on, but the syntax is pretty simple:
 </p>
-<pre>
-Set-PSBreakpoint [-Script] &lt;string[]&gt; [-Line] &lt;Int32[]&gt; [[-Column] &lt;int&gt;] [-Action &lt;scriptblock&gt;] [&lt;CommonParameters&gt;]
+```
+Set-PSBreakpoint [-Script] <string[]> [-Line] <Int32[]> [[-Column] <int>] [-Action <scriptblock>] [<CommonParameters>]
 ex.
 Set-PSBreakPoint -script default.ps1 -line 25
-</pre>
+```
 <p>
 Once the breakpoint is set then you call the invoke-psake function on your script as normal and you should get a prompt from the command window:
 </p>
-<pre>
+```
 Entering debug mode. Use h or ? for help.
 
 Hit Line breakpoint on 'C:\Users\Daddy\Documents\Projects\psake\default.ps1:9'
 
 default.ps1:9     "TaskA is executing"
-[DBG]: PS C:\Users\Daddy\Documents\Projects\psake&gt;&gt;&gt;
-</pre>
+[DBG]: PS C:\Users\Daddy\Documents\Projects\psake>>>
+```
 <p>
 if you type "h" you will get the following options that will allow you to debug your script:
 </p>
-<pre>
+```
  s, stepInto         Single step (step into functions, scripts, etc.)
  v, stepOver         Step to next statement (step over functions, scripts, etc.)
  o, stepOut          Step out of the current function, script, etc.
@@ -35,14 +35,14 @@ if you type "h" you will get the following options that will allow you to debug 
  k, Get-PSCallStack  Display call stack
 
  l, list             List source code for the current script.
-                     Use "list" to start from the current line, "list &lt;m&gt;"
-                     to start from line &lt;m&gt;, and "list &lt;m&gt; &lt;n&gt;" to list &lt;n&gt;
-                     lines starting from line &lt;m&gt;
+                     Use "list" to start from the current line, "list <m>"
+                     to start from line <m>, and "list <m> <n>" to list <n>
+                     lines starting from line <m>
 
- &lt;enter&gt;             Repeat last command if it was stepInto, stepOver or list
+ <enter>             Repeat last command if it was stepInto, stepOver or list
 
  ?, h                Displays this help message
-</pre>
+```
 <p>
 While debugging you are able to inspect the values of your variables by just typing them at the prompt and hitting the [Enter] key
 
