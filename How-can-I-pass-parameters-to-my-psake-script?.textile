@@ -21,3 +21,5 @@ task TestParams {
 <p>
 Notice how you can refer to the parameters that were passed into the script from within the "properties" function.  The value of the $p1 variable should be the string "v1" and the value of the $p2 variable should be "v2".
 </p>
+
+Next - [[How can I override a property defined in my psake script?]]
