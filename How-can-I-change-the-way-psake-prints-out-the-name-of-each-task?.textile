@@ -71,3 +71,5 @@ The preceding example uses the scriptblock parameter to the FormatTaskName funct
 
 Note: the $taskName parameter is arbitrary it could be named anything
 </p>
+
+Next - [[How can I pass parameters to my psake script?]]
