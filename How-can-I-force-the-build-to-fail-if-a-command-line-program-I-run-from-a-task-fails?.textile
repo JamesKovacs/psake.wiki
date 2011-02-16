@@ -64,3 +64,5 @@ task TaskA {
 <p>
 James Kovacs has a good article about the "exec":http://jameskovacs.com/2010/02/25/the-exec-problem function on his blog
 </p>
+
+Next - [[How can I ensure my build script keeps running even if one of my tasks throws an exception?]]
