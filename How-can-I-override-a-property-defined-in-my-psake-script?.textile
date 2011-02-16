@@ -25,3 +25,5 @@ task TestProperties {
 <p>
 The value of $x should be 1 and $y should be 2 by the time the "TestProperties" task is executed.  The value of $z was not over-ridden so it should still be $null.
 </p>
+
+Next - [[How can I conditionally run a task?]]
