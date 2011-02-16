@@ -93,3 +93,5 @@ Build           00:00:12.2191711
 BuildHelloWorld 00:00:21.6931903
 Total:          00:00:21.8308190
 </pre>
+
+Next - [[How can I change the way psake prints out the name of each task?]]
