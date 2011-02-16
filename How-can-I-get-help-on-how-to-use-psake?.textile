@@ -9,3 +9,5 @@ Import-Module .\psake.psml
 
 Get-Help Invoke-psake -full
 </pre>
+
+Next - [[How do I run psake?]]
