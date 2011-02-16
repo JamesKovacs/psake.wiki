@@ -6,7 +6,7 @@ You can debug your psake build script in a couple of ways:
 With *Set-PSBreakpoint* you need to know what line number you want to set a breakpoint on, but the syntax is pretty simple:
 </p>
 <pre>
-Set-PSBreakpoint [-Script] &lt;string[]&gt; [-Line] &lt;Int32[]&gt; [[-Column] &lt;int&gt;] [-Action &lt;scriptblock%gt;] [&lt;CommonParameters&gt;]
+Set-PSBreakpoint [-Script] &lt;string[]&gt; [-Line] &lt;Int32[]&gt; [[-Column] &lt;int&gt;] [-Action &lt;scriptblock&gt;] [&lt;CommonParameters&gt;]
 ex.
 Set-PSBreakPoint -script default.ps1 -line 25
 </pre>
