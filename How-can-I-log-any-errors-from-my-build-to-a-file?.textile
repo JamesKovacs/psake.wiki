@@ -72,3 +72,5 @@ true                           True
 </pre>
 
 Next - [[How can I integrate psake with Hudson?]]
+Next - [[How can I integrate psake with Team City?]]
+Next - [[How can I integrate psake with Cruise Control.NET?]]
