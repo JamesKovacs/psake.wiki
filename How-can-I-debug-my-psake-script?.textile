@@ -6,7 +6,7 @@ You can debug your psake build script in a couple of ways:
 With *Set-PSBreakpoint* you need to know what line number you want to set a breakpoint on, but the syntax is pretty simple:
 </p>
 <pre>
-Set-PSBreakpoint [-Script] <string[]> [-Line] <Int32[]> [[-Column] <int>] [-Action <scriptblock>] [<CommonParameters>]
+Set-PSBreakpoint [-Script] &lt;string[]&gt; [-Line] &lt;Int32[]&gt; [[-Column] &lt;int&gt;] [-Action &lt;scriptblock%gt;] [&lt;CommonParameters&gt;]
 ex.
 Set-PSBreakPoint -script default.ps1 -line 25
 </pre>
@@ -19,7 +19,7 @@ Entering debug mode. Use h or ? for help.
 Hit Line breakpoint on 'C:\Users\Daddy\Documents\Projects\psake\default.ps1:9'
 
 default.ps1:9     "TaskA is executing"
-[DBG]: PS C:\Users\Daddy\Documents\Projects\psake>>>
+[DBG]: PS C:\Users\Daddy\Documents\Projects\psake&gt;&gt;&gt;
 </pre>
 <p>
 if you type "h" you will get the following options that will allow you to debug your script:
@@ -35,16 +35,16 @@ if you type "h" you will get the following options that will allow you to debug 
  k, Get-PSCallStack  Display call stack
 
  l, list             List source code for the current script.
-                     Use "list" to start from the current line, "list <m>"
-                     to start from line <m>, and "list <m> <n>" to list <n>
-                     lines starting from line <m>
+                     Use "list" to start from the current line, "list &lt;m&gt;"
+                     to start from line &lt;m&gt;, and "list &lt;m&gt; &lt;n&gt;" to list &lt;n&gt;
+                     lines starting from line &lt;m&gt;
 
- <enter>             Repeat last command if it was stepInto, stepOver or list
+ &lt;enter&gt;             Repeat last command if it was stepInto, stepOver or list
 
  ?, h                Displays this help message
 </pre>
 <p>
-While debugging you are able to inspect the values of your variables by just typing them at the prompt and hitting the <enter> key
+While debugging you are able to inspect the values of your variables by just typing them at the prompt and hitting the [Enter] key
 
 Once you are done debugging you can call *Remove-PSBreakpoint* to remove the breakpoints you've added,  you can use *Get-PSBreakpoint* to get a list of all the current breakpoints in the current session.  
 
