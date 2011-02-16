@@ -70,3 +70,5 @@ psake                          {build_script_file, version, default_build_file_n
 this                                                                                                                                         
 true                           True              
 </pre>
+
+Next - [[How can I integrate psake with Hudson?]]
