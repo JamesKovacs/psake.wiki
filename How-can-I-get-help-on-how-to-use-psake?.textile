@@ -5,7 +5,7 @@ You can also use the powershell command-let get-help on the *Invoke-psake* funct
 <pre>
 # First import the psake.psm1 file 
 
-Import-Module .\psake.psml
+Import-Module .\psake.psm1
 
 Get-Help Invoke-psake -full
 </pre>
