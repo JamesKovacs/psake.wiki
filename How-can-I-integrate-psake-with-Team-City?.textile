@@ -1,29 +1,30 @@
 h2. PowerShell runner
 
-TeamCity does not have bundled PowerShell runner, but you can grab plug-in: "PowerShell runner":http://confluence.jetbrains.net/display/TW/PowerShell (you can download binaries from "latest build artifacts":http://teamcity.jetbrains.net/repository/download/bt268/43873:id/teamcity-powershell.zip). For installation instructions read "how to instal plug-in":http://confluence.jetbrains.net/display/TCD6/Installing+Additional+Plugins.
+TeamCity does not currently have a bundled PowerShell runner, although it will be included in TeamCity 6.5.  In the meantime, the "PowerShell runner plug-in":http://confluence.jetbrains.net/display/TW/PowerShell will do the job; you can download the plug-in's binaries "here":http://teamcity.jetbrains.net/repository/download/bt268/50151:id/teamcity-powershell.zip. See "Installing Additional Plugins":http://confluence.jetbrains.net/display/TCD6/Installing+Additional+Plugins for general help on installing plug-ins for TeamCity.
 
 h2. Setup
 
-Add new build step and select *PowerShell* runner.
+Add a new build step and select *PowerShell* runner.
 
 # Set your run mode (x86 or x64)
-# Set your working directory (typically directory where are your build scripts)
+# Set your working directory (typically the directory where your build scripts are located)
 # Select *Source code* mode in Script input
-# Insert following code <code>& .\psake.ps1</code> to run default build
+# Insert <code>& .\psake.ps1</code> to run default build
 # Set additional command line parameters <code>-NoProfile -ExecutionPolicy Unrestricted</code>
 
 Now you are ready.
 
 h2. Parameters
 
-If you need parametrize your build script, you can use predefined "TeamCity parameters and variables":http://confluence.jetbrains.net/display/TCD6/Defining+and+Using+Build+Parameters+in+Build+Configuration at all! Just extend your script:
+If you need parameterize your build script, you can use the predefined "TeamCity parameters and variables":http://confluence.jetbrains.net/display/TCD6/Defining+and+Using+Build+Parameters+in+Build+Configuration. Pass in the parameters as a hash table using the following syntax:
 <pre><code>& .\psake.ps1 -parameters @{build_number=%build.number%}</code></pre>
+
+You can pass multiple parameters by separating them with commas:
+<pre><code>& .\psake.ps1 -parameters @{build_number=%build.number%,personal_build=%build.is.personal%}</code></pre>
 
 h2. Messages
 
-There is a TeamCity module in "Psake Contrib project":https://github.com/JamesKovacs/psake-contrib/ you can use for tighter integration with TeamCity.
-
-Eg. you can report actual running task to TeamCity. Just insert following lines into your build script (after Properties section):
+There is a TeamCity module included in the "Psake Contrib project":https://github.com/JamesKovacs/psake-contrib/ which provides tighter integration with TeamCity.  For example, you can report the currently-executing task to TeamCity by inserting the following lines into your build script (after the Properties section):
 <pre><code>Include .\teamcity.psm1
 TaskSetup {
     TeamCity-ReportBuildProgress "Running task $($script:context.Peek().currentTaskName)"
