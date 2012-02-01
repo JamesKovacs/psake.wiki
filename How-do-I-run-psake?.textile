@@ -9,7 +9,7 @@ There are 2 ways to run psake:
 Following is the first option:
 </p>
 <pre>
-Import-Module .\psake.psml
+Import-Module .\psake.psm1
 Invoke-psake .\default.ps1
 </pre>
 <p>
