@@ -4,4 +4,6 @@ You can also download ZIP files of the project "binaries" from GitHub by selecti
 
 [[http://github.com/JamesKovacs/psake]]
 
+You can also use [[http://chocolatey.org]] (chocolatey) to install psake by using the command <pre><code>cinst psake</code></pre>. Note that the chocolatey website (http://chocolatey.org/packages?q=psake) doesn't list psake, however if you run <pre><code>chocolatey list psake</code></pre> then you will see the version of psake listed.
+
 Next - [[What can I use psake for?]]
